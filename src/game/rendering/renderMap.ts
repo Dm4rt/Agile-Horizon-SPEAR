@@ -83,7 +83,8 @@ export class MapRenderer {
     let newLODState = zoom > 1.2 ? 2 : zoom > 0.6 ? 1 : 0;
 
     const MAJOR_STEP = 10;
-    const showMinorGrid   = newLODState >= 1;
+    const LABEL_CLOSE_STEP = 5;
+    const showMinorGrid   = newLODState >= 2;  // minor lines only when fully zoomed in
     const showMinorLabels = newLODState >= 2;
     const { tileSize } = this.config;
     const width = this.mapWidth;
@@ -100,7 +101,7 @@ export class MapRenderer {
       this.currentLabelFontSize = '24px';
       this.currentLabelAngle = -60;
     }
-    this.currentLabelStep = showMinorLabels ? 1 : MAJOR_STEP;
+    this.currentLabelStep = showMinorLabels ? LABEL_CLOSE_STEP : MAJOR_STEP;
 
     // Only redraw world grid when the LOD state changes.
     if (this.currentLODState !== newLODState) {
